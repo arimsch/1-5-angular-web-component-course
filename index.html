@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working with attributes</title>
+    <script>
+        const showErrorInComponents = (componentName) => {
+            const elements = document.querySelectorAll(componentName);
+            elements.forEach(el => {
+                el.innerHTML = `<p style="color: red; padding: 20px;">
+                    Ошибка загрузки компонента ${componentName}
+                </p>`;
+            });
+        }
+
+        const onError = (err) => {
+            const script = err.target;
+            const componentName = script.dataset.name || 'unknown';
+            console.error(`Loading error ${componentName}.js:`, err);
+
+            showErrorInComponents(componentName);
+        };
+
+        const components = ['my-card'];
+
+        components.forEach(component => {
+            const script = document.createElement('script');
+            script.src = `./${component}/${component}.js`;
+            script.dataset.name = component;
+            script.addEventListener('error', onError);
+            document.head.appendChild(script);
+        });
+    </script>
+</head>
+<body>
+    <my-card header="Advanced Card" sub-header="Card Subheader">
+        <p>Основной контент карточки</p>
+        <div slot="footer">
+            <button class="save-btn">Save</button>
+            <button class="cancel-btn">Cancel</button>
+        </div>
+    </my-card>
+</body>
+</html>
